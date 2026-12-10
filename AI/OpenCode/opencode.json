@@ -111,5 +111,6 @@
   "update": "disable",
   "provider": {
     "copilot": {}
-  }
+  },
+  "shell": "pwsh"
 }
