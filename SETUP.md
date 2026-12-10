@@ -36,6 +36,21 @@ Personal identity applies below directories named `GitHub`; other identities nee
 
 Keep line-ending policy local. Git Credential Manager uses Secret Service on Linux (`credential.credentialStore=secretservice`). The `commit-msg` hook needs executable permission on Linux and LF endings.
 
+## VS Code
+
+Install [Sync Settings](https://github.com/zokugun/vscode-sync-settings) (`zokugun.sync-settings`), disable built-in Settings Sync for the same resources, and back up local settings. Use LF line endings in the local `settings.json`. In `Sync Settings: Open the repository settings`, set:
+
+```yaml
+profile: main
+repository:
+  type: file
+  path: "{checkout}/VSCode"
+```
+
+Replace `{checkout}` with the actual checkout path. Use the extension's manual diff, download and upload commands; do not overwrite local settings by copying files. The file backend does not commit or push.
+
+Downloads can remove unlisted extensions. Manage local-only exclusions through `syncSettings.ignoredSettings` and `syncSettings.ignoredExtensions`; uploads regenerate `.sync.yml`. Extension IDs are case-sensitive. New settings and extensions are included unless excluded: review uploads before committing to this public repository.
+
 ## Copilot CLI
 
 Paths are relative to `COPILOT_HOME`, or `~/.copilot` when unset:

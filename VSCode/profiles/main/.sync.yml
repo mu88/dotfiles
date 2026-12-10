@@ -1,0 +1,27 @@
+ignoredSettings:
+  - http.proxy
+  - http.proxyAuthorization
+  - files.dialog.defaultPath
+  - atlassianMcp.jiraUrl
+  - atlassianMcp.confluenceUrl
+  - atlassianMcp.authMethod
+  - chat.tools.urls.autoApprove
+  - git.allowForcePush
+  - git.confirmSync
+resources:
+  - settings
+  - extensions
+additionalFiles: []
+ignoredExtensions:
+  - hashicorp.terraform
+  - JetBrains.resharper-code
+  - MermaidChart.vscode-mermaid-chart
+  - ms-vscode-remote.remote-wsl
+  - ms-python.python
+  - redhat.java
+  - vscjava.vscode-gradle
+  - vscjava.vscode-java-debug
+  - vscjava.vscode-java-dependency
+  - vscjava.vscode-java-pack
+  - vscjava.vscode-java-test
+  - vscjava.vscode-maven

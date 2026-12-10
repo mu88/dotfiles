@@ -1,0 +1,81 @@
+{
+  "workbench.panel.opensMaximized": "never",
+  "window.restoreWindows": "none",
+  "workbench.startupEditor": "none",
+  "dotnetAcquisitionExtension.enableTelemetry": false,
+  "telemetry.telemetryLevel": "off",
+  "files.associations": {
+    "*.json5": "jsonc"
+  },
+  "git.autofetch": true,
+  "diffEditor.hideUnchangedRegions.enabled": true,
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "github.copilot.enable": {
+    "markdown": true,
+    "plaintext": true
+  },
+  "workbench.tree.indent": 16,
+  "json.schemaDownload.trustedDomains": {
+    "https://schemastore.azurewebsites.net/": true,
+    "https://raw.githubusercontent.com/": true,
+    "https://www.schemastore.org/": true,
+    "https://json.schemastore.org/": true,
+    "https://json-schema.org/": true,
+    "https://docs.renovatebot.com": true,
+    "https://opencode.ai": true,
+    "http://adaptivecards.io/schemas/": true,
+    "https://models.dev": true
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "powershell.promptToUpdatePowerShell": false,
+  "update.mode": "none",
+  "githubPullRequests.pullBranch": "never",
+  "chat.viewSessions.orientation": "stacked",
+  "resharper.region.region": "Europe",
+  "resharper.dataSharing.allowDataSharing": false,
+  "yaml.disableSchemaDetection": [
+    "**/.github/workflows/*.yml",
+    "**/.github/workflows/*.yaml",
+    "**/.gitea/workflows/*.yml",
+    "**/.gitea/workflows/*.yaml",
+    "**/.forgejo/workflows/*.yml",
+    "**/.forgejo/workflows/*.yaml"
+  ],
+  "docker.extension.enableComposeLanguageServer": false,
+  "editor.multiCursorModifier": "ctrlCmd",
+  "files.exclude": {
+    "**/.git": false
+  },
+  "syncSettings.resources": [
+    "settings",
+    "extensions"
+  ],
+  "syncSettings.additionalFiles": [],
+  "syncSettings.ignoredExtensions": [
+    "hashicorp.terraform",
+    "JetBrains.resharper-code",
+    "MermaidChart.vscode-mermaid-chart",
+    "ms-python.python",
+    "ms-vscode-remote.remote-wsl",
+    "redhat.java",
+    "vscjava.vscode-gradle",
+    "vscjava.vscode-java-debug",
+    "vscjava.vscode-java-dependency",
+    "vscjava.vscode-java-pack",
+    "vscjava.vscode-java-test",
+    "vscjava.vscode-maven"
+  ],
+  "syncSettings.ignoredSettings": [
+    "http.proxy",
+    "http.proxyAuthorization",
+    "files.dialog.defaultPath",
+    "atlassianMcp.jiraUrl",
+    "atlassianMcp.confluenceUrl",
+    "atlassianMcp.authMethod",
+    "chat.tools.urls.autoApprove",
+    "git.allowForcePush",
+    "git.confirmSync"
+  ],
+  "syncSettings.confirmSync": true,
+  "syncSettings.crons": {}
+}
