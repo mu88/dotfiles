@@ -4,7 +4,8 @@
     "mode": "off"
   },
   "terminal": {
-    "title": false
+    "title": false,
+    "copy": "manual"
   },
   "debug": {
     "turn_tokens": "verbose"
