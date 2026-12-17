@@ -1,7 +1,8 @@
 {
   // Source: https://github.com/slkiser/opencode-quota/blob/main/docs/readme/configuration.md
   "statusLine": {
-    "withSidebar": true
+    "withSidebar": true,
+    "composerPill": false
   },
   "toast": {
     "afterReply": "off"
