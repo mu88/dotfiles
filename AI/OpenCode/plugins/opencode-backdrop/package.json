@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "opencode-backdrop",
+  "version": "0.4.0",
+  "description": "Vendored runtime snapshot of OpenCode Backdrop.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/viralcodex/opencode-backdrop.git"
+  },
+  "homepage": "https://github.com/viralcodex/opencode-backdrop/tree/a4291e6433511bdc1bd7e6468d6991957317216f",
+  "exports": {
+    ".": "./index.ts",
+    "./server": "./index.ts",
+    "./gui-experimental": "./dist/gui-experimental.cjs"
+  }
+}

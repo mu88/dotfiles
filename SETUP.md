@@ -63,6 +63,8 @@ Paths are relative to `COPILOT_HOME`, or `~/.copilot` when unset:
 
 The environment selects `AI/OpenCode`; no links are needed. Local CLI overrides use inline JSON, not another file. RTK must be on `PATH`; Binlog MCP requires .NET and NuGet access. Credentials and runtime data remain local.
 
+Backdrop is vendored in `AI/OpenCode/plugins/opencode-backdrop` due to [#49704](https://github.com/anomalyco/opencode/issues/49704). After OC upgrades, retry Git installation; replace the snapshot with the upstream package once verified. Enable the image in Desktop Settings → Wallpapers.
+
 ## Shared AI skills
 
 Common third-party skills directory: `$env:LOCAL_DEV_DIR/AI/skills`.

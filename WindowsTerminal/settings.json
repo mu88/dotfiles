@@ -72,7 +72,7 @@
         "defaults":
         {
             "autoMarkPrompts": true,
-            "backgroundImage": "%MU88_DOTFILES%\\WindowsTerminal\\BACKGROUND.JPG",
+            "backgroundImage": "%MU88_DOTFILES%\\Stuff\\Background.jpg",
             "backgroundImageOpacity" : 0.2,
             "environment":
             {

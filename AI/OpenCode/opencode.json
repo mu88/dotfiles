@@ -93,7 +93,13 @@
     }
   },
   "plugins": [
-    "@slkiser/opencode-quota"
+    "@slkiser/opencode-quota",
+    {
+      "package": "./plugins/opencode-backdrop",
+      "options": {
+        "folder": "{env:MU88_DOTFILES}/Stuff"
+      }
+    }
   ],
   "instructions": [
     ".github/copilot-instructions.md",
@@ -109,8 +115,5 @@
   ],
   "experimental": { "todo": true },
   "update": "disable",
-  "provider": {
-    "copilot": {}
-  },
   "shell": "pwsh"
 }

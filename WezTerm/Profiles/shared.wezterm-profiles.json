@@ -5,7 +5,7 @@
       "EDITOR": "code --wait",
       "VISUAL": "code --wait"
     },
-    "backgroundImage": "${MU88_DOTFILES}/WindowsTerminal/Background.JPG",
+    "backgroundImage": "${MU88_DOTFILES}/Stuff/Background.jpg",
     "backgroundImageOpacity": 0.2,
     "windowOpacity": 1
   },
