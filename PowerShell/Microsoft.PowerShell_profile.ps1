@@ -14,6 +14,13 @@ try {
     Import-Module posh-git
     Import-Module PSReadLine
 
+    if ($IsWindows -and $env:ChocolateyInstall) {
+        $chocolateyProfile = Join-Path $env:ChocolateyInstall 'helpers/chocolateyProfile.psm1'
+        if (Test-Path -LiteralPath $chocolateyProfile) {
+            Import-Module $chocolateyProfile
+        }
+    }
+
     # Terminal-Icons reads and rewrites shared XML files during import.
     $terminalIconsMutexName = if ($IsWindows) {
         "Local\TerminalIcons.Import.$([System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value)"
