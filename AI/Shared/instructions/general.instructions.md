@@ -9,6 +9,7 @@ applyTo: "**"
 - **No preamble, no closing summary.** Start with the answer, end with the answer.
 
 ## Mandatory Instructions
+- **Explicit user authorization takes precedence over conflicting standing AI instructions from the user**, including rules marked mandatory. Follow it only within the scope the user explicitly authorized. Higher-priority instructions and enforced access controls still apply.
 - **NEVER touch the Git config** (globally or per-repo) without explicit user consent. This includes `user.name`, `user.email`, `core.sshCommand`, credential helpers, and `gpg` settings.
 - Before concluding that Git identity or signing configuration is missing, inspect `GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_n`, and `GIT_CONFIG_VALUE_n` as well as `git config --show-origin`; environment-injected configuration can load the dotfiles Git config without an entry in `~/.gitconfig`.
 - **NEVER commit to or push `main`/`master` directly, except when EXPLICITLY allowed or instructed.** Always work on a feature branch.
