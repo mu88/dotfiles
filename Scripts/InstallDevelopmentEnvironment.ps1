@@ -35,34 +35,11 @@ copilot plugin marketplace add dotnet/modernize-dotnet
 copilot plugin install modernize-dotnet@modernize-dotnet-plugins
 copilot plugin marketplace add dotnet/skills
 
-$dotnetSkillPackages = @(
-    'dotnet'
-    'dotnet-advanced'
-    'dotnet-ai'
-    'dotnet-aspnetcore'
-    'dotnet-blazor'
-    'dotnet-data'
-    'dotnet-diag'
-    'dotnet-msbuild'
-    'dotnet-nuget'
-    'dotnet-upgrade'
-    'dotnet-template-engine'
-    'dotnet-test'
-    'dotnet-test-migration'
-    'dotnet11'
-)
+$dotnetSkillPackages = & (Join-Path $PSScriptRoot 'Install-SharedSkills.ps1') -Path $sharedSkillsDir
 foreach ($skillPackage in $dotnetSkillPackages) {
     copilot plugin install "${skillPackage}@dotnet-agent-skills"
 }
 
-# Shared AI skills: re-run this block and the package list above for intentional updates.
-gh skill install github/gh-stack skills/gh-stack@main --dir $sharedSkillsDir --force
-$dotnetSkillPaths = gh api repos/dotnet/skills/git/trees/main --field recursive=1 --method GET --jq '.tree[] | select(.path | endswith("/SKILL.md")) | .path'
-foreach ($skillPackage in $dotnetSkillPackages) {
-    foreach ($skillPath in ($dotnetSkillPaths | Where-Object { $_.StartsWith("plugins/$skillPackage/skills/") })) {
-        gh skill install dotnet/skills "$skillPath@main" --dir $sharedSkillsDir --force
-    }
-}
 copilot skill add $sharedSkillsDir
 $copilotHome = if ($env:COPILOT_HOME) { $env:COPILOT_HOME } else { Join-Path $HOME '.copilot' }
 copilot config ignoredSkillsLocations (Join-Path $copilotHome 'installed-plugins' 'dotnet-agent-skills')

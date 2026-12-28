@@ -76,7 +76,7 @@ Common third-party skills directory: `$env:LOCAL_DEV_DIR/AI/skills`.
   copilot config ignoredSkillsLocations (Join-Path $copilotHome 'installed-plugins/dotnet-agent-skills')
   ```
   Other marketplaces can be excluded analogously.
-- **Updates**: Follow `main`, not tagged releases. Re-run only the shared skill installation block in `Scripts/InstallDevelopmentEnvironment.ps1`, with its shared-directory and package-list declarations; do not run the complete workstation installer to update skills. For an individual skill, use `gh skill install` with its repository path suffixed by `@main`, `--dir "$env:LOCAL_DEV_DIR/AI/skills"`, and `--force`. An unqualified `gh skill update` can select an older tagged release.
+- **Updates**: Run `./Scripts/Install-SharedSkills.ps1 -Path (Join-Path $env:LOCAL_DEV_DIR 'AI' 'skills')` to refresh the shared skills without running the workstation installer. The shared installer follows `main`, not tagged releases.
 
 ## PowerShell and Windows Terminal
 
