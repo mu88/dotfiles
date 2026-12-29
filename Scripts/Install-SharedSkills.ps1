@@ -1,8 +1,8 @@
 <#
 .SYNOPSIS
-Installs the shared AI skills.
+Installs the shared .NET skills.
 .DESCRIPTION
-Installs the selected GitHub and .NET skills from their main branches into a common directory.
+Installs the selected .NET skills from the main branch into a common directory.
 .PARAMETER Path
 The destination directory.
 .EXAMPLE
@@ -39,7 +39,6 @@ $dotnetPackages = @(
 )
 $dotnetSkillPaths = gh api 'repos/dotnet/skills/git/trees/main?recursive=1' --jq '.tree[] | select(.path | endswith("/SKILL.md")) | .path'
 
-gh skill install github/gh-stack skills/gh-stack@main --dir $Path --force | Out-Host
 foreach ($skillPackage in $dotnetPackages) {
     foreach ($skillPath in ($dotnetSkillPaths | Where-Object { $_.StartsWith("plugins/$skillPackage/skills/") })) {
         gh skill install dotnet/skills "$skillPath@main" --dir $Path --force | Out-Host

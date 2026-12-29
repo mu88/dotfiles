@@ -10,7 +10,6 @@ COPY Scripts/Install-SharedSkills.ps1 /tmp/Install-SharedSkills.ps1
 RUN --mount=type=secret,id=github_token,env=GH_TOKEN,required=true \
     pwsh -NoProfile -NonInteractive -File /tmp/Install-SharedSkills.ps1 -Path /opt/opencode/skills \
     && mkdir -p /opt/opencode/licenses \
-    && gh api -H 'Accept: application/vnd.github.raw+json' 'repos/github/gh-stack/contents/LICENSE?ref=main' > /opt/opencode/licenses/gh-stack.LICENSE \
     && gh api -H 'Accept: application/vnd.github.raw+json' 'repos/dotnet/skills/contents/LICENSE?ref=main' > /opt/opencode/licenses/dotnet-skills.LICENSE
 
 FROM ghcr.io/anomalyco/opencode:${OPENCODE_BASE}
@@ -20,7 +19,6 @@ LABEL org.opencontainers.image.source="https://github.com/mu88/dotfiles"
 # Install the tools, verify the RTK download, and check that each executable starts.
 ARG OPENCODE_BASE
 ARG RTK_VERSION
-ARG GH_STACK_VERSION
 RUN apk add --no-cache ca-certificates git github-cli powershell \
     && download_dir=$(mktemp -d) \
     && cd "$download_dir" \
@@ -36,7 +34,6 @@ RUN apk add --no-cache ca-certificates git github-cli powershell \
     && install -Dm 644 LICENSE-ENGINE /opt/opencode/licenses/rtk.LICENSE-ENGINE \
     && cd / \
     && rm -r "$download_dir" \
-    && gh extension install github/gh-stack --pin "$GH_STACK_VERSION" \
     && test "$(opencode --version)" = "opencode v${OPENCODE_BASE%%@*}" \
     && git --version \
     && gh --version \

@@ -30,14 +30,6 @@
       "matchStrings": ["RTK_VERSION: \"(?<currentValue>v\\d+\\.\\d+\\.\\d+)\""],
       "datasourceTemplate": "github-releases",
       "packageNameTemplate": "rtk-ai/rtk"
-    },
-    {
-      "description": "Track gh-stack releases for the OpenCode image",
-      "customType": "regex",
-      "managerFilePatterns": ["/^\\.github\\/workflows\\/build-opencode\\.yml$/"],
-      "matchStrings": ["GH_STACK_VERSION: \"(?<currentValue>v\\d+\\.\\d+\\.\\d+)\""],
-      "datasourceTemplate": "github-releases",
-      "packageNameTemplate": "github/gh-stack"
     }
   ]
 }

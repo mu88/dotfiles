@@ -20,7 +20,6 @@ env:
   IMAGE_NAME: ghcr.io/mu88/opencode
   OPENCODE_BASE: "2.6.7@sha256:4904d08514cf5013bff093dbeafdd683bfb0ab32ac491aa68346b27516db2da0"
   RTK_VERSION: "v1.4.0"
-  GH_STACK_VERSION: "v0.3.0"
 
 jobs:
   build:
@@ -71,7 +70,6 @@ jobs:
           build-args: |
             OPENCODE_BASE=${{ inputs.opencode_version || env.OPENCODE_BASE }}
             RTK_VERSION=${{ env.RTK_VERSION }}
-            GH_STACK_VERSION=${{ env.GH_STACK_VERSION }}
           secrets: |
             github_token=${{ secrets.GITHUB_TOKEN }}
           tags: ${{ steps.metadata.outputs.tags }}

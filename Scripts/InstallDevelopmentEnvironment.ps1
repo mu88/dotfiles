@@ -35,6 +35,7 @@ copilot plugin marketplace add dotnet/modernize-dotnet
 copilot plugin install modernize-dotnet@modernize-dotnet-plugins
 copilot plugin marketplace add dotnet/skills
 
+gh skill install github/gh-stack skills/gh-stack@main --dir $sharedSkillsDir --force
 $dotnetSkillPackages = & (Join-Path $PSScriptRoot 'Install-SharedSkills.ps1') -Path $sharedSkillsDir
 foreach ($skillPackage in $dotnetSkillPackages) {
     copilot plugin install "${skillPackage}@dotnet-agent-skills"

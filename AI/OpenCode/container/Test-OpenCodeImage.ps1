@@ -1,8 +1,6 @@
 $ErrorActionPreference = "Stop"
 $PSNativeCommandUseErrorActionPreference = $true
 
-gh stack --version
-
 $githubRepository = Join-Path $env:LOCAL_DEV_DIR 'GitHub/smoke'
 $otherRepository = Join-Path $env:LOCAL_DEV_DIR 'Other/smoke'
 git init --quiet $githubRepository
@@ -62,8 +60,8 @@ try {
     }
 
     $skills = Invoke-RestMethod "$api/skill$location" -Headers $headers -TimeoutSec 10
-    foreach ($skillName in @('gh-stack', 'csharp-expert')) {
-        if ($skills.data.name -notcontains $skillName) { throw "The bundled skill '$skillName' was not registered." }
+    if ($skills.data.name -notcontains 'csharp-expert') {
+        throw "The bundled skill 'csharp-expert' was not registered."
     }
 
     Write-Host 'OpenCode smoke test passed: GitHub identity, custom commands, RTK, disabled Binlog MCP, and bundled skills.'
