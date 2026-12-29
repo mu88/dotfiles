@@ -1,0 +1,43 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>mu88/common//renovate/default.json5"
+  ],
+  "packageRules": [
+    {
+      "description": "Allow OpenCode base image updates without a release age gate",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": [".github/workflows/build-opencode.yml"],
+      "matchPackageNames": ["ghcr.io/anomalyco/opencode"],
+      "minimumReleaseAge": null
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "Track the version and digest of the OpenCode base image together",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github\\/workflows\\/build-opencode\\.yml$/"],
+      "matchStrings": [
+        "OPENCODE_BASE: \"(?<currentValue>\\d+\\.\\d+\\.\\d+)@(?<currentDigest>sha256:[a-f0-9]{64})\""
+      ],
+      "datasourceTemplate": "docker",
+      "packageNameTemplate": "ghcr.io/anomalyco/opencode"
+    },
+    {
+      "description": "Track RTK releases for the OpenCode image",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github\\/workflows\\/build-opencode\\.yml$/"],
+      "matchStrings": ["RTK_VERSION: \"(?<currentValue>v\\d+\\.\\d+\\.\\d+)\""],
+      "datasourceTemplate": "github-releases",
+      "packageNameTemplate": "rtk-ai/rtk"
+    },
+    {
+      "description": "Track gh-stack releases for the OpenCode image",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github\\/workflows\\/build-opencode\\.yml$/"],
+      "matchStrings": ["GH_STACK_VERSION: \"(?<currentValue>v\\d+\\.\\d+\\.\\d+)\""],
+      "datasourceTemplate": "github-releases",
+      "packageNameTemplate": "github/gh-stack"
+    }
+  ]
+}

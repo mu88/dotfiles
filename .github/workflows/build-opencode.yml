@@ -1,0 +1,119 @@
+name: Build and publish OpenCode
+
+on:
+  push:
+    branches:
+      - '**'
+    paths:
+      - '.github/workflows/build-opencode.yml'
+      - 'AI/OpenCode/**'
+      - 'AI/Shared/**'
+      - 'Git/.gitconfig-github'
+      - 'Scripts/Install-SharedSkills.ps1'
+  workflow_dispatch:
+    inputs:
+      opencode_version:
+        description: OpenCode base (major.minor.patch or major.minor.patch@sha256:digest; defaults to the pinned image)
+        type: string
+
+env:
+  IMAGE_NAME: ghcr.io/mu88/opencode
+  OPENCODE_BASE: "2.6.7@sha256:4904d08514cf5013bff093dbeafdd683bfb0ab32ac491aa68346b27516db2da0"
+  RTK_VERSION: "v1.4.0"
+  GH_STACK_VERSION: "v0.3.0"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Enable the Docker containerd image store
+        uses: docker/setup-docker-action@3f1ab1ab0e29231562e4db4ca600c1a49653bac6 # v5
+        with:
+          daemon-config: '{"features":{"containerd-snapshotter":true}}'
+
+      - name: Set up ARM64 emulation
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        with:
+          platforms: arm64
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          driver: docker
+
+      - name: Generate Docker metadata
+        id: metadata
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ env.IMAGE_NAME }}
+          flavor: latest=false
+          tags: |
+            type=match,pattern=^([0-9]+\.[0-9]+\.[0-9]+)(?:@sha256:[0-9a-f]{64})?$,group=1,value=${{ inputs.opencode_version || env.OPENCODE_BASE }},suffix=.${{ github.run_number }}.${{ github.run_attempt }}
+          labels: org.opencontainers.image.title=OpenCode Server
+
+      - name: Build and load image
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: AI/OpenCode/container/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          build-args: |
+            OPENCODE_BASE=${{ inputs.opencode_version || env.OPENCODE_BASE }}
+            RTK_VERSION=${{ env.RTK_VERSION }}
+            GH_STACK_VERSION=${{ env.GH_STACK_VERSION }}
+          secrets: |
+            github_token=${{ secrets.GITHUB_TOKEN }}
+          tags: ${{ steps.metadata.outputs.tags }}
+          labels: ${{ steps.metadata.outputs.labels }}
+          load: true
+          provenance: mode=max
+
+      - name: Smoke-test the image
+        shell: pwsh
+        env:
+          IMAGE_REF: ${{ steps.metadata.outputs.tags }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+
+          foreach ($architecture in @('amd64', 'arm64')) {
+            docker run --rm --pull never --platform "linux/$architecture" --network none --read-only `
+              --tmpfs /tmp --tmpfs /root/.cache --tmpfs /root/.local/share/opencode --tmpfs /root/.local/share/powershell `
+              --tmpfs /root/.local/state --tmpfs /workspace `
+              --mount "type=bind,source=$env:GITHUB_WORKSPACE/AI/OpenCode/container/Test-OpenCodeImage.ps1,target=/smoke-test.ps1,readonly" `
+              --entrypoint pwsh $env:IMAGE_REF -NoProfile -NonInteractive -File /smoke-test.ps1
+          }
+
+      - name: Log in to GitHub Container Registry
+        if: github.ref_name == github.event.repository.default_branch
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish the tested image
+        if: github.ref_name == github.event.repository.default_branch
+        shell: pwsh
+        env:
+          IMAGE_REF: ${{ steps.metadata.outputs.tags }}
+        run: docker push $env:IMAGE_REF
+
+      - name: Attest build provenance
+        if: github.ref_name == github.event.repository.default_branch
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-name: ${{ env.IMAGE_NAME }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
