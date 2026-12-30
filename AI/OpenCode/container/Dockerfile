@@ -5,7 +5,8 @@ ARG OPENCODE_BASE
 
 # Install the shared skills once on the builder platform.
 FROM --platform=${BUILDPLATFORM} ghcr.io/anomalyco/opencode:${OPENCODE_BASE} AS skills
-RUN apk add --no-cache ca-certificates github-cli powershell
+RUN apk upgrade --no-cache \
+    && apk add --no-cache ca-certificates github-cli powershell
 COPY Scripts/Install-SharedSkills.ps1 /tmp/Install-SharedSkills.ps1
 RUN --mount=type=secret,id=github_token,env=GH_TOKEN,required=true \
     pwsh -NoProfile -NonInteractive -File /tmp/Install-SharedSkills.ps1 -Path /opt/opencode/skills \
@@ -19,7 +20,8 @@ LABEL org.opencontainers.image.source="https://github.com/mu88/dotfiles"
 # Install the tools, verify the RTK download, and check that each executable starts.
 ARG OPENCODE_BASE
 ARG RTK_VERSION
-RUN apk add --no-cache ca-certificates git github-cli powershell \
+RUN apk upgrade --no-cache \
+    && apk add --no-cache ca-certificates git github-cli powershell \
     && download_dir=$(mktemp -d) \
     && cd "$download_dir" \
     && archive="rtk-$(apk --print-arch)-unknown-linux-musl.tar.gz" \
