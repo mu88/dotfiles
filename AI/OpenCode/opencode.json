@@ -94,6 +94,7 @@
   },
   "plugins": [
     "@slkiser/opencode-quota",
+    "@mu88/opencode-cinnamon-busy@0.1.0",
     {
       "package": "./plugins/opencode-backdrop",
       "options": {
