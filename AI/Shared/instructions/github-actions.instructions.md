@@ -4,6 +4,7 @@ applyTo: "**/.github/**/*.{yaml,yml}"
 # GitHub Actions Guidelines
 
 - Prefer PowerShell for GitHub Actions over bash.
+- Before writing a custom workflow step, check whether an existing action covers the requirement. Prefer a maintained, established action, especially one provided or recommended by GitHub or the relevant tool vendor. Use a script when no suitable action fits or when the task is repository-specific. If you are unsure whether an action fits or is trustworthy, ask me before choosing.
 
 ## Output and Summary
 
